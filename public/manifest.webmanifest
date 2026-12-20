@@ -1,12 +1,12 @@
 {
-  "name": "PyCraft — Python, without the noise",
+  "name": "PyCraft Atlas — The Complete Python Academy",
   "short_name": "PyCraft",
-  "description": "A clear, interactive Python course with lessons, exercises, quizzes, and references.",
+  "description": "A local-first Python academy with 111 lessons, guided projects, visual execution, adaptive revision, and deterministic code review.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#fafbfb",
-  "theme_color": "#ffff00",
+  "background_color": "#0c1202",
+  "theme_color": "#0c1202",
   "icons": [
     {
       "src": "./icons/icon-192.png",

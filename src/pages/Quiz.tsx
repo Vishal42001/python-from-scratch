@@ -24,7 +24,8 @@ export default function Quiz() {
       return
     }
     setSubmitted(true)
-    recordQuiz(score)
+    const mistakes = quizQuestions.flatMap((question, index) => answers[index] === question.answer ? [] : [index])
+    recordQuiz(score, mistakes)
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 

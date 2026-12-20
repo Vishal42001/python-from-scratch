@@ -155,3 +155,21 @@ export const quizQuestions: QuizQuestion[] = [
     explanation: 'Expressions inside curly braces are inserted into the string.',
   },
 ]
+
+export type PlacementQuestion = QuizQuestion & { lessonId: string }
+
+export const placementQuestions: PlacementQuestion[] = [
+  { question: 'What does type("42") return?', options: ['int', 'str', 'float', 'list'], answer: 1, explanation: 'Quotes make the value a string.', lessonId: 'data-types' },
+  { question: 'Which expression takes the first two list items?', options: ['items(0, 2)', 'items[0:2]', 'items{1:2}', 'first(items, 2)'], answer: 1, explanation: 'A slice includes start and excludes stop.', lessonId: 'lists' },
+  { question: 'What is the main benefit of a function?', options: ['It always runs faster', 'It removes all variables', 'It packages reusable behavior', 'It installs packages'], answer: 2, explanation: 'Functions give reusable behavior a clear interface.', lessonId: 'functions' },
+  { question: 'Which collection is best for a user record with named fields?', options: ['Dictionary', 'Set', 'Tuple', 'Range'], answer: 0, explanation: 'Dictionaries map meaningful keys to values.', lessonId: 'dictionaries' },
+  { question: 'What does a generator yield?', options: ['Only a complete list', 'One value at a time', 'Only exceptions', 'A database table'], answer: 1, explanation: 'Generators lazily produce a sequence of values.', lessonId: 'generators-advanced' },
+  { question: 'Which tool creates a virtual environment?', options: ['sqlite3', 'venv', 'urllib', 'hashlib'], answer: 1, explanation: 'The standard venv module creates isolated environments.', lessonId: 'virtual-environments' },
+  { question: 'Why fit preprocessing only on training data?', options: ['To make charts faster', 'To avoid information leakage', 'To increase file size', 'To disable validation'], answer: 1, explanation: 'Test information must not influence training transformations.', lessonId: 'ml-workflow' },
+  { question: 'What should an API do with a user-supplied SQL value?', options: ['Concatenate it into SQL', 'Trust it after login', 'Use a query parameter', 'Hide it in JavaScript'], answer: 2, explanation: 'Parameters keep values separate from SQL syntax.', lessonId: 'web-security' },
+]
+
+export const quizLessonMap = [
+  'introduction', 'numbers', 'comments', 'lists', 'dictionaries', 'for-loops',
+  'functions', 'user-input', 'file-write', 'errors', 'booleans', 'string-formatting',
+]

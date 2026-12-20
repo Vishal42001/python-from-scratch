@@ -10,8 +10,10 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource/azeret-mono": "^5.3.1",
     "@fontsource/fira-mono": "^5.3.1",
     "@fontsource/fira-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",

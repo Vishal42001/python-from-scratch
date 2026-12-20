@@ -1,3 +1,5 @@
+import { advancedCourseModules, advancedLessons } from './advancedCurriculum'
+
 export type Lesson = {
   id: string
   title: string
@@ -21,7 +23,7 @@ export type CourseModule = {
   level: 'Beginner' | 'Intermediate' | 'Advanced'
 }
 
-export const courseModules: CourseModule[] = [
+const baseCourseModules: CourseModule[] = [
   {
     id: 'first-steps',
     title: 'First steps in Python',
@@ -73,7 +75,7 @@ export const courseModules: CourseModule[] = [
   },
 ]
 
-export const lessons: Lesson[] = [
+const baseLessons: Lesson[] = [
   {
     id: 'introduction', title: 'Python introduction', moduleId: 'first-steps', duration: 4, level: 'Beginner',
     summary: 'Meet Python and see what you can build with it.',
@@ -634,6 +636,8 @@ export const lessons: Lesson[] = [
   },
 ]
 
+export const courseModules: CourseModule[] = [...baseCourseModules, ...advancedCourseModules]
+export const lessons: Lesson[] = [...baseLessons, ...advancedLessons]
 export const flatLessons = lessons
 
 export function getLesson(id: string | undefined) {

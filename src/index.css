@@ -3,24 +3,30 @@
 @tailwind utilities;
 
 :root {
-  --primitive-ink: oklch(0.16 0.005 285);
-  --primitive-paper: oklch(0.985 0.003 145);
-  --primitive-yellow: oklch(0.968 0.222 109.5);
-  --primitive-pink: oklch(0.59 0.215 12.5);
-  --primitive-line: oklch(0.89 0.006 145);
-  --primitive-muted: oklch(0.42 0.008 285);
+  --primitive-forest: #0c1202;
+  --primitive-forest-soft: #141c08;
+  --primitive-ink: #182014;
+  --primitive-paper: #f8f8f5;
+  --primitive-white: #ffffff;
+  --primitive-lime: #bffa00;
+  --primitive-yellow: #fbff85;
+  --primitive-line: #dfe2d8;
+  --primitive-muted: #60685a;
+  --primitive-error: #b42318;
   --surface-page: var(--primitive-paper);
-  --surface-ink: var(--primitive-ink);
-  --surface-brand: var(--primitive-yellow);
+  --surface-ink: var(--primitive-forest);
+  --surface-brand: var(--primitive-lime);
   --text-primary: var(--primitive-ink);
   --text-secondary: var(--primitive-muted);
   --border-default: var(--primitive-line);
-  --border-strong: var(--primitive-ink);
-  --action-primary: var(--primitive-ink);
-  --action-primary-text: var(--primitive-paper);
-  --status-error: var(--primitive-pink);
-  --font-sans: 'Fira Sans', sans-serif;
-  --font-mono: 'Fira Mono', monospace;
+  --border-strong: var(--primitive-forest);
+  --action-primary: var(--primitive-forest);
+  --action-primary-text: var(--primitive-lime);
+  --status-error: var(--primitive-error);
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Azeret Mono', 'SFMono-Regular', Consolas, monospace;
+  --page-width: 1240px;
+  --reading-width: 760px;
   color: var(--text-primary);
   background: var(--surface-page);
   font-family: var(--font-sans);
@@ -30,129 +36,25 @@
   color-scheme: light;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  min-width: 320px;
-  min-height: 100dvh;
-  background: var(--surface-page);
-  color: var(--text-primary);
-  font-size: 16px;
-  line-height: 1.65;
-}
-
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-button,
-a,
-summary,
-select {
-  -webkit-tap-highlight-color: transparent;
-}
-
-button,
-summary,
-select {
-  cursor: pointer;
-}
-
-button:disabled,
-textarea:disabled,
-input:disabled {
-  cursor: not-allowed;
-}
-
-button {
-  color: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-img,
-svg {
-  display: block;
-}
-
-::selection {
-  color: var(--primitive-ink);
-  background: var(--primitive-yellow);
-}
-
-:focus-visible {
-  outline: 3px solid var(--status-error);
-  outline-offset: 3px;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin-top: 0;
-}
-
-h1,
-h2,
-h3 {
-  line-height: 1.12;
-  letter-spacing: -0.035em;
-}
-
-code,
-pre,
-kbd {
-  font-family: var(--font-mono);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-.skip-link {
-  position: fixed;
-  top: 8px;
-  left: 8px;
-  z-index: 60;
-  padding: 10px 16px;
-  color: var(--primitive-paper);
-  background: var(--primitive-ink);
-  transform: translateY(-160%);
-  transition: transform 160ms ease-out;
-}
-
-.skip-link:focus {
-  transform: translateY(0);
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; }
+body { margin: 0; min-width: 320px; min-height: 100dvh; background: var(--surface-page); color: var(--text-primary); font-size: 16px; line-height: 1.65; }
+button, input, select, textarea { font: inherit; }
+button, a, summary, select { -webkit-tap-highlight-color: transparent; }
+button, summary, select { cursor: pointer; }
+button:disabled, textarea:disabled, input:disabled { cursor: not-allowed; opacity: .58; }
+button { color: inherit; }
+a { color: inherit; text-decoration: none; }
+img, svg { display: block; flex-shrink: 0; }
+::selection { color: var(--primitive-forest); background: var(--primitive-yellow); }
+:focus-visible { outline: 3px solid #718f00; outline-offset: 3px; }
+.atlas-hero :focus-visible, .academy-header :focus-visible, .academy-footer :focus-visible, .atlas-final-cta :focus-visible { outline-color: var(--primitive-lime); }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { line-height: 1.08; letter-spacing: -.04em; }
+code, pre, kbd { font-family: var(--font-mono); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.skip-link { position: fixed; top: 8px; left: 8px; z-index: 100; padding: 10px 16px; color: var(--primitive-forest); background: var(--primitive-lime); transform: translateY(-160%); transition: transform 160ms ease-out; }
+.skip-link:focus { transform: translateY(0); }
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-  }
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
